@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Protocolo Trasplante Renal</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>Protocolo Trasplante Renal</h1>
+            <p>Hospital Universitario de Salamanca</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Patient Information Step -->
+        <div id="step1" class="content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">1</div>
+                    Información del Paciente
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Nombre completo</label>
+                    <input type="text" class="form-input" id="patientName" placeholder="Ingrese nombre del paciente">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Edad</label>
+                    <input type="number" class="form-input" id="patientAge" placeholder="Edad en años">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Número de Historia Clínica</label>
+                    <input type="text" class="form-input" id="patientHC" placeholder="Número de HC">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Estadio ERC</label>
+                    <select class="form-input" id="ercStage">
+                        <option value="">Seleccionar estadio</option>
+                        <option value="4">Estadio 4 (FG 15-29 ml/min)</option>
+                        <option value="5">Estadio 5 (FG &lt;15 ml/min o diálisis)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Etiología de la ERC</label>
+                    <input type="text" class="form-input" id="ercEtiology" placeholder="Causa de la enfermedad renal">
+                </div>
+
+                <button class="btn" onclick="nextStep(2)">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Exclusion Criteria Step -->
+        <div id="step2" class="content hidden">
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">2</div>
+                    Criterios de Exclusión
+                </div>
+                
+                <p style="margin-bottom: 20px; color: #666; font-size: 14px;">
+                    Evalúe los siguientes criterios de exclusión absolutos:
+                </p>
+
+                <div id="exclusionCriteria">
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">Esperanza de vida menor a 1 año</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'lifeExpectancy', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'lifeExpectancy', 'no')">No</button>
+                        </div>
+                    </div>
+
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">IMC ≥ 40 kg/m²</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'bmi', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'bmi', 'no')">No</button>
+                        </div>
+                    </div>
+
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">Enfermedad psiquiátrica no controlada</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'psychiatric', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'psychiatric', 'no')">No</button>
+                        </div>
+                    </div>
+
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">Consumo activo de drogas o alcohol</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'substance', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'substance', 'no')">No</button>
+                        </div>
+                    </div>
+
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">Infección activa (excepto VHC)</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'infection', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'infection', 'no')">No</button>
+                        </div>
+                    </div>
+
+                    <div class="criteria-item exclusion">
+                        <div class="criteria-text">Neoplasia maligna activa no controlada</div>
+                        <div class="criteria-toggle">
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'malignancy', 'yes')">Sí</button>
+                            <button class="criteria-btn inactive" onclick="setCriteria(this, 'malignancy', 'no')">No</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exclusionAlert" class="alert alert-danger hidden">
+                    <strong>Criterio de exclusión detectado.</strong> El paciente presenta criterios de exclusión absolutos para trasplante renal.
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluation Checklist Step -->
+        <div id="step3" class="content hidden">
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">3</div>
+                    Lista de Evaluaciones
+                </div>
+                
+                <p style="margin-bottom: 20px; color: #666; font-size: 14px;">
+                    Marque las evaluaciones completadas:
+                </p>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'clinicalHistory')">
+                        <input type="checkbox" id="clinicalHistory">
+                        <label>Historia clínica completa y anamnesis</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'physicalExam')">
+                        <input type="checkbox" id="physicalExam">
+                        <label>Exploración física completa</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'labTests')">
+                        <input type="checkbox" id="labTests">
+                        <label>Evaluación analítica completa</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'serology')">
+                        <input type="checkbox" id="serology">
+                        <label>Serología (VIH, VHC, VHB, CMV, EBV, etc.)</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'chestXray')">
+                        <input type="checkbox" id="chestXray">
+                        <label>Radiografía de tórax</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'abdominalUltrasound')">
+                        <input type="checkbox" id="abdominalUltrasound">
+                        <label>Ecografía abdominal completa</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'cardiacEval')">
+                        <input type="checkbox" id="cardiacEval">
+                        <label>Valoración cardiológica (ECG, ecocardiograma)</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'vascularEval')">
+                        <input type="checkbox" id="vascularEval">
+                        <label>Valoración del árbol vascular</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'urologicalEval')">
+                        <input type="checkbox" id="urologicalEval">
+                        <label>Valoración urológica</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'immunologicalEval')">
+                        <input type="checkbox" id="immunologicalEval">
+                        <label>Valoración inmunológica (tipaje HLA, PRA)</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'gynecologicalEval')">
+                        <input type="checkbox" id="gynecologicalEval">
+                        <label>Valoración ginecológica (si aplica)</label>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'psychiatricEval')">
+                        <input type="checkbox" id="psychiatricEval">
+                        <label>Valoración psiquiátrica (si indica)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary and Recommendation Step -->
+        <div id="step4" class="content hidden">
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">4</div>
+                    Resumen y Recomendación
+                </div>
+                
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">Paciente:</div>
+                        <div class="summary-value" id="summaryName">-</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-label">Edad:</div>
+                        <div class="summary-value" id="summaryAge">-</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-label">Estadio ERC:</div>
+                        <div class="summary-value" id="summaryERC">-</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-label">Evaluaciones completadas:</div>
+                        <div class="summary-value" id="summaryEvaluations">0/12</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-label">Estado:</div>
+                        <div class="summary-value">
+                            <span class="status-badge" id="finalStatus">En evaluación</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="finalRecommendation" class="alert alert-warning">
+                    <strong>Evaluación en progreso.</strong> Complete todas las evaluaciones necesarias.
+                </div>
+
+                <button class="btn btn-success" onclick="generateReport()">Generar Informe</button>
+                <button class="btn btn-secondary" onclick="startOver()" style="margin-top: 10px;">Nueva Evaluación</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-btn btn-secondary" id="prevBtn" onclick="prevStep()" disabled>Anterior</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextStepAuto()">Siguiente</button>
+        </div>
+
+        <!-- Report Modal -->
+        <div class="modal" id="reportModal">
+            <div class="modal-content">
+                <div class="modal-title">Informe de Evaluación</div>
+                <div id="reportContent"></div>
+                <button class="btn" onclick="closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
